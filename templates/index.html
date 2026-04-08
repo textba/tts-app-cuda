@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Text to Speech (CUDA C)</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <main>
+    <h1>Text to Speech <small style="font-size:0.5em;color:#64748b">(CUDA C)</small></h1>
+
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="text">Type Text</button>
+      <button class="mode-tab" data-mode="image">Upload Image</button>
+      <!--HAS_OPENAI_START-->
+      <button class="mode-tab" data-mode="ai">Ask AI</button>
+      <button class="mode-tab" data-mode="code">Code Walkthrough</button>
+      <!--HAS_OPENAI_END-->
+    </div>
+
+    <!-- Text mode -->
+    <div id="modeText" class="mode-panel">
+      <textarea id="text" rows="6" placeholder="Type something to speak..."></textarea>
+    </div>
+
+    <!-- Image mode -->
+    <div id="modeImage" class="mode-panel" hidden>
+      <div class="upload-area">
+        <label class="upload-btn">
+          Upload Image
+          <input type="file" id="imageInput" accept="image/*" hidden />
+        </label>
+        <span id="imageName"></span>
+        <button id="clearImage" hidden>Clear</button>
+      </div>
+
+      <div id="cropperArea" hidden>
+        <div class="cropper-wrapper">
+          <img id="cropImage" />
+        </div>
+        <div class="crop-actions">
+          <button id="cropConfirm" class="crop-btn">Crop &amp; Extract Text</button>
+          <button id="cropSkip" class="crop-btn secondary">Skip Crop (use full image)</button>
+        </div>
+      </div>
+
+      <textarea id="imageText" rows="4" placeholder="Extracted text will appear here (you can edit it)..."></textarea>
+    </div>
+
+    <!-- AI mode -->
+    <!--HAS_OPENAI_START-->
+    <div id="modeAi" class="mode-panel" hidden>
+      <div id="historyPanel" class="history-panel">
+        <h3>Previous Questions</h3>
+        <div id="historyList"></div>
+      </div>
+      <textarea id="aiQuestion" rows="3" placeholder="Ask AI a question..."></textarea>
+      <div class="ai-length-controls">
+        <label>
+          Response length
+          <select id="aiLengthMode">
+            <option value="characters">By characters</option>
+            <option value="duration">By video duration</option>
+          </select>
+        </label>
+        <label id="aiCharsLabel">
+          Characters
+          <input id="aiChars" type="number" value="1700" min="200" max="20000" step="200" />
+        </label>
+        <label id="aiDurationLabel" hidden>
+          Seconds
+          <input id="aiDuration" type="number" value="150" min="15" max="600" step="15" />
+        </label>
+      </div>
+      <button id="askAiBtn" class="ask-ai-btn">Ask AI</button>
+      <textarea id="aiAnswer" rows="4" placeholder="AI answer will appear here (you can edit it)..." readonly></textarea>
+    </div>
+
+    <!-- Code Walkthrough mode -->
+    <div id="modeCode" class="mode-panel" hidden>
+      <p class="code-description">Generate a narrated video walkthrough of this app's source code with syntax highlighting.</p>
+      <button id="codeWalkthroughBtn" class="ask-ai-btn">Generate Code Walkthrough</button>
+      <textarea id="codeNarration" rows="4" placeholder="AI narration will appear here..." readonly></textarea>
+    </div>
+    <!--HAS_OPENAI_END-->
+
+    <div class="controls">
+      <select id="ttsEngine" hidden><option value="elevenlabs" selected>ElevenLabs</option></select>
+      <input id="rate" type="hidden" value="180" />
+      <select id="voice" hidden><option value="Samantha">Samantha</option></select>
+
+      <label>
+        Voice
+        <select id="elVoice">
+          <!--VOICE_OPTIONS-->
+        </select>
+      </label>
+
+      <label>
+        Orientation
+        <select id="orientation">
+          <option value="portrait">Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+
+      <label>
+        Resolution
+        <select id="resolution">
+          <option value="1080p">1080p</option>
+          <option value="720p">720p</option>
+        </select>
+      </label>
+
+      <button id="speak">Generate Audio</button>
+    </div>
+
+    <div class="playback">
+      <video id="videoPlayer" controls hidden></video>
+      <audio id="player" controls></audio>
+      <a id="download" class="download-btn" download="speech.mp3" hidden>Download MP3</a>
+      <a id="downloadVideo" class="download-btn video" download="speech.mp4" hidden>Download Video</a>
+    </div>
+    <p id="status"></p>
+  </main>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
+  <script src="/static/app.js"></script>
+
+<footer id="project-metadata-footer" style="margin-top:2rem;padding:1rem;border-top:1px solid #334155;font-size:0.65rem;color:#64748b;font-family:monospace;line-height:1.8;text-align:center;">
+  Language: <strong style="color:#94a3b8;">CUDA C</strong> &middot;
+  Port: <strong style="color:#94a3b8;">5017</strong> &middot;
+  Path: <strong style="color:#94a3b8;">/Users/n/tts-app-cuda</strong><br>
+  GitHub: <a href="https://github.com/nathanleg/tts-app-cuda" style="color:#3b82f6;">https://github.com/nathanleg/tts-app-cuda</a><br>
+  Part of the TTS App in 97 Languages project &middot; Built with Claude Code &middot; April 2026
+</footer>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.env
+venv/
+node_modules/
+__pycache__/
+*.pyc
+static/audio/
+*.o
+*.exe
+.DS_Store
+question_history.json
